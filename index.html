@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>晨升 ♥ Roro · 球球与福福的像素纪念小岛</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mode-day">
+  <!-- 全屏像素小岛主画布 -->
+  <div id="island-viewport">
+    <canvas id="island-canvas"></canvas>
+
+    <!-- 漂浮的猫咪气泡提示 -->
+    <div id="toast-bubble" class="hidden"></div>
+
+    <!-- 顶部 HUD -->
+    <header id="hud-top">
+      <div class="hud-left">
+        <div class="islanders-card">
+          <div class="pixel-avatars" title="两位岛民 + 两只小猫">
+            <span class="mini-head head-m"></span>
+            <span class="mini-head head-f"></span>
+          </div>
+          <div class="islanders-info">
+            <div class="hud-sub">两位岛民 · 携猫球球 &amp; 福福</div>
+            <div class="hud-names">
+              <span id="name-left">晨升</span>
+              <span class="pixel-heart">♥</span>
+              <span id="name-right">Roro</span>
+            </div>
+          </div>
+        </div>
+        <div class="progress-line">
+          <span>我们的小岛</span>
+          <span id="heart-progress">0 / 7 处心意</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="date-range" id="date-range">2026-10-18 — 2026-11-26</div>
+        <div class="days-count"><span id="days-number">40</span> 天</div>
+      </div>
+
+      <div class="hud-right">
+        <button class="pixel-btn ghost-btn" id="btn-menu">☰ 导览</button>
+        <div class="time-toggle">
+          <button class="pixel-btn active" id="btn-day">☀ 晴日</button>
+          <button class="pixel-btn" id="btn-night">☾ 星夜</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 底部提示 & 快捷控制 -->
+    <footer id="hud-bottom">
+      <div class="bottom-hint">
+        点地面，牵手散步 · 点招牌，发现心意 · 点 <b>球球 / 福福</b> 撸猫互动
+      </div>
+      <div class="bottom-actions">
+        <button class="pixel-btn ghost-btn" id="btn-zoom">＋ 走近看看</button>
+        <button class="pixel-btn warm-btn" id="btn-upload-photos">📷 添加照片 / 猫照</button>
+      </div>
+    </footer>
+
+    <!-- 开屏封面 & 暗号锁蒙层 -->
+    <div id="splash-overlay">
+      <div class="splash-card">
+        <div class="splash-kicker">A LITTLE CAT ISLAND, ONLY FOR YOU</div>
+        <h1 class="splash-title" id="splash-title">只属于我们的<br />猫猫纪念小岛</h1>
+        <p class="splash-desc" id="splash-desc">
+          球球和福福在岛上等我们，一起回家，也一起发现新的小心意。
+        </p>
+
+        <!-- 8 位纯数字暗号锁 -->
+        <div class="passcode-box" id="passcode-box">
+          <div class="passcode-label">🐾 请输入上岛暗号（提示：我们第一次见面的日期，8位数字）</div>
+          <div class="passcode-row">
+            <input
+              type="tel"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="8"
+              id="passcode-input"
+              class="passcode-input"
+              placeholder="例如 2026xxxx"
+              autocomplete="off"
+            />
+            <button class="pixel-btn primary-btn" id="btn-enter">🔓 解锁上岛</button>
+          </div>
+          <div class="passcode-error hidden" id="passcode-error">暗号不对哦，球球摇了摇头～再想想第一次见面的那天！</div>
+        </div>
+
+        <div class="splash-foot">晴日与星夜 · 晨升 ♥ Roro 的像素小世界</div>
+      </div>
+    </div>
+
+    <!-- 景点导览抽屉 -->
+    <div id="menu-drawer" class="hidden">
+      <div class="drawer-head">
+        <span>✦ 小岛景点导览</span>
+        <button class="icon-close" id="btn-close-menu">✕</button>
+      </div>
+      <div class="drawer-list" id="drawer-list"></div>
+      <div class="drawer-cats">
+        <div class="drawer-sub">🐾 岛上两只小猫</div>
+        <div class="cat-quick-btns">
+          <button class="pixel-btn warm-btn" data-cat="qiuqiu">🧡 找球球玩</button>
+          <button class="pixel-btn warm-btn" data-cat="fufu">🤍 找福福玩</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 通用复古像素弹窗 -->
+    <div id="modal-backdrop" class="hidden">
+      <div class="modal-window" id="modal-window">
+        <div class="modal-header">
+          <div class="modal-title" id="modal-title">✦ 回忆照相馆</div>
+          <div class="modal-header-actions">
+            <button class="modal-mini-btn hidden" id="modal-extra-btn"></button>
+            <button class="icon-close" id="modal-close" aria-label="关闭">✕</button>
+          </div>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- 本地图片导入隐藏 input（支持用户直接在网页里追加球球/福福/合照并保存到本地浏览器） -->
+    <input type="file" id="photo-file-input" accept="image/*" multiple class="hidden" />
+  </div>
+
+  <script src="data.js"></script>
+  <script src="island.js"></script>
+</body>
+</html>
