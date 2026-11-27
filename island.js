@@ -488,38 +488,97 @@
     }
   }
 
-  // ===== 绘制像素猫猫（球球 & 福福） =====
+  // ===== 绘制像素猫猫（球球：黑白长毛礼服猫 / 福福：银灰美短虎斑） =====
   function drawCat(cat) {
     const x = cat.x;
     const y = cat.y;
     const bob = Math.abs(Math.sin(frame * 0.1 + (cat.id === "qiuqiu" ? 0 : 2))) * 1.5;
+    const tailWag = Math.sin(frame * 0.14 + (cat.id === "qiuqiu" ? 0 : 1.5)) * 2;
+    const tailX = x + (cat.facing > 0 ? -11 : 8);
 
     // 阴影
-    ctx.fillStyle = "rgba(20, 35, 30, 0.25)";
-    ctx.fillRect(Math.round(x - 9), Math.round(y + 7), 18, 4);
+    ctx.fillStyle = "rgba(20, 35, 30, 0.28)";
+    ctx.fillRect(Math.round(x - 10), Math.round(y + 7), 20, 4);
 
-    const bodyCol = cat.coat === "orange" ? "#e89a4d" : "#f7f3ea";
-    const earCol = cat.coat === "orange" ? "#cf7c32" : "#d89c6a";
-    const patchCol = cat.coat === "orange" ? "#fff4e2" : "#4b433d";
-
-    // 尾巴摇摆
-    const tailWag = Math.sin(frame * 0.14 + (cat.id === "qiuqiu" ? 0 : 1.5)) * 2;
-    px(x + (cat.facing > 0 ? -11 : 8), y - 2 + tailWag, 4, 8, earCol);
-
-    // 身体
-    px(x - 7, y - 3 - bob, 14, 9, bodyCol);
-    px(x - 3, y - 1 - bob, 6, 5, patchCol);
-    // 头 & 猫耳
-    px(x - 6, y - 11 - bob, 12, 9, bodyCol);
-    px(x - 6, y - 14 - bob, 4, 4, earCol);
-    px(x + 2, y - 14 - bob, 4, 4, earCol);
-    // 眼睛 & 粉鼻
-    px(x - 3, y - 8 - bob, 2, 2, "#241d1a");
-    px(x + 2, y - 8 - bob, 2, 2, "#241d1a");
-    px(x, y - 6 - bob, 2, 1, "#e88a96");
-    // 小脚
-    px(x - 5, y + 5, 3, 3, bodyCol);
-    px(x + 2, y + 5, 3, 3, bodyCol);
+    if (cat.coat === "tuxedo") {
+      // 球球：黑白长毛礼服猫（蓬松黑毛 + 大片白围兜 + 白色口鼻 + 粉鼻 + 金色大眼睛）
+      px(tailX, y - 3 + tailWag, 5, 9, "#1c1c21");
+      px(tailX + 1, y - 1 + tailWag, 2, 3, "#36363f");
+      // 蓬松身体
+      px(x - 8, y - 3 - bob, 16, 9, "#1f1f24");
+      // 白色大胸口围兜
+      px(x - 4, y - 2 - bob, 8, 6, "#f7f5f0");
+      px(x - 3, y + 4 - bob, 6, 2, "#ece9e2");
+      // 头 & 猫耳（蓬松长毛轮廓）
+      px(x - 7, y - 12 - bob, 14, 10, "#1f1f24");
+      px(x - 7, y - 15 - bob, 4, 4, "#1a1a1f");
+      px(x + 3, y - 15 - bob, 4, 4, "#1a1a1f");
+      px(x - 6, y - 14 - bob, 2, 2, "#4a3b3c");
+      px(x + 4, y - 14 - bob, 2, 2, "#4a3b3c");
+      // 金色大眼睛 + 瞳孔
+      px(x - 4, y - 9 - bob, 3, 3, "#f2b22c");
+      px(x + 2, y - 9 - bob, 3, 3, "#f2b22c");
+      px(x - 3, y - 8 - bob, 1, 2, "#141212");
+      px(x + 3, y - 8 - bob, 1, 2, "#141212");
+      // 白色口鼻两侧 + 粉鼻头
+      px(x - 3, y - 5 - bob, 7, 3, "#f9f8f4");
+      px(x, y - 6 - bob, 2, 1, "#f29aa8");
+      // 小爪子（带小白袜）
+      px(x - 6, y + 5, 3, 3, "#1f1f24");
+      px(x + 3, y + 5, 3, 3, "#1f1f24");
+      px(x - 6, y + 7, 3, 1, "#f5f3ee");
+      px(x + 3, y + 7, 3, 1, "#f5f3ee");
+    } else if (cat.coat === "silver_tabby") {
+      // 福福：美短银灰虎斑（银灰底 + 黑色经典条纹 + 环纹尾 + 黄绿大眼 + 砖粉鼻）
+      px(tailX, y - 2 + tailWag, 4, 8, "#aeb3b8");
+      px(tailX, y - 1 + tailWag, 4, 2, "#35383d");
+      px(tailX, y + 3 + tailWag, 4, 2, "#35383d");
+      // 身体 + 虎斑条纹
+      px(x - 7, y - 3 - bob, 14, 9, "#c9cdd1");
+      px(x - 6, y - 2 - bob, 3, 6, "#3b3f45");
+      px(x - 1, y - 2 - bob, 3, 5, "#3b3f45");
+      px(x + 4, y - 2 - bob, 2, 6, "#3b3f45");
+      // 浅色小肚子
+      px(x - 3, y + 3 - bob, 6, 3, "#eceae4");
+      // 头 & 猫耳 & 额头 M 纹
+      px(x - 6, y - 11 - bob, 12, 9, "#cfd3d6");
+      px(x - 6, y - 14 - bob, 4, 4, "#9ca1a8");
+      px(x + 2, y - 14 - bob, 4, 4, "#9ca1a8");
+      px(x - 5, y - 13 - bob, 2, 2, "#3b3f45");
+      px(x + 3, y - 13 - bob, 2, 2, "#3b3f45");
+      // 额头虎斑条纹
+      px(x - 3, y - 11 - bob, 1, 3, "#3b3f45");
+      px(x, y - 11 - bob, 1, 3, "#3b3f45");
+      px(x + 2, y - 11 - bob, 1, 3, "#3b3f45");
+      // 黄绿大眼睛 + 瞳孔
+      px(x - 4, y - 8 - bob, 3, 2, "#b5cf57");
+      px(x + 2, y - 8 - bob, 3, 2, "#b5cf57");
+      px(x - 3, y - 8 - bob, 1, 2, "#1c1f1a");
+      px(x + 3, y - 8 - bob, 1, 2, "#1c1f1a");
+      // 浅色口鼻 & 暖粉鼻头
+      px(x - 2, y - 5 - bob, 5, 2, "#ecebe6");
+      px(x, y - 6 - bob, 2, 1, "#d98873");
+      // 小脚（带灰条纹）
+      px(x - 5, y + 5, 3, 3, "#cfd3d6");
+      px(x + 2, y + 5, 3, 3, "#cfd3d6");
+      px(x - 5, y + 6, 3, 1, "#4e5359");
+      px(x + 2, y + 6, 3, 1, "#4e5359");
+    } else {
+      const bodyCol = "#e89a4d";
+      const earCol = "#cf7c32";
+      const patchCol = "#fff4e2";
+      px(tailX, y - 2 + tailWag, 4, 8, earCol);
+      px(x - 7, y - 3 - bob, 14, 9, bodyCol);
+      px(x - 3, y - 1 - bob, 6, 5, patchCol);
+      px(x - 6, y - 11 - bob, 12, 9, bodyCol);
+      px(x - 6, y - 14 - bob, 4, 4, earCol);
+      px(x + 2, y - 14 - bob, 4, 4, earCol);
+      px(x - 3, y - 8 - bob, 2, 2, "#241d1a");
+      px(x + 2, y - 8 - bob, 2, 2, "#241d1a");
+      px(x, y - 6 - bob, 2, 1, "#e88a96");
+      px(x - 5, y + 5, 3, 3, bodyCol);
+      px(x + 2, y + 5, 3, 3, bodyCol);
+    }
 
     // 猫猫名字小牌（像参考图里的“年糕”标签）
     ctx.fillStyle = "rgba(42, 61, 52, 0.85)";
@@ -973,7 +1032,8 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="pixel-btn warm-btn" id="btn-pet-cat">✋ 摸摸${cat.name}</button>
               <button class="pixel-btn warm-btn" id="btn-feed-cat">🐟 投喂猫条</button>
-              <button class="pixel-btn ghost-btn" style="color:#3c342a;background:#efe4c2" id="btn-set-cat-photo">📷 换上${cat.name}的照片</button>
+              <button class="pixel-btn ghost-btn" style="color:#3c342a;background:#efe4c2" id="btn-cat-album">🖼 看猫猫相册</button>
+              <button class="pixel-btn ghost-btn" style="color:#3c342a;background:#efe4c2" id="btn-set-cat-photo">📷 换封面照</button>
             </div>
           </div>
         </div>
@@ -989,6 +1049,9 @@
         currentLine = `（咔哧咔哧）${cat.name}一口炫完猫条，蹭了蹭晨升和 Roro！`;
         document.getElementById("cat-quote").textContent = `「${currentLine}」`;
         spawnHearts(cat.x, cat.y - 6, 8);
+      };
+      document.getElementById("btn-cat-album").onclick = () => {
+        renderPhotoStudio("球球 & 福福", 0);
       };
       document.getElementById("btn-set-cat-photo").onclick = () => {
         pickImages((urls) => {
@@ -1214,7 +1277,25 @@
           )
           .join("")}
       </div>
-      <div class="cabin-detail">${item.content}</div>
+      <div class="cabin-detail">
+        <div>${item.content}</div>
+        ${
+          item.photos && item.photos.length
+            ? `<div class="cabin-cat-frames">
+                ${item.photos
+                  .map(
+                    (p) => `
+                  <figure class="cabin-cat-frame">
+                    <img src="${p.src}" alt="${p.name}" />
+                    <figcaption>🐾 ${p.name}</figcaption>
+                  </figure>
+                `
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+      </div>
       `
     );
 

@@ -13,28 +13,28 @@ window.ISLAND_DATA = {
       {
         id: "qiuqiu",
         name: "球球",
-        coat: "orange", // 橘白小猫（拿到真照片后可继续微调毛色！）
-        photo: "", // 等你发球球照片后替换成 "assets/cats/qiuqiu.jpg"
-        personality: "爱在池塘边巡逻的圆滚滚小监工",
+        coat: "tuxedo", // 黑白长毛礼服猫：黑毛白胸口、白口鼻粉鼻头、金色大眼睛
+        photo: "assets/cats/qiuqiu_01.jpg",
+        personality: "穿着白围兜的黑白礼服猫，金色大眼睛亮晶晶的巡岛监工",
         lines: [
           "喵～ 球球宣布：今天也要一起打游戏！",
-          "呼噜呼噜… 球球蹭了蹭晨升和 Roro 的裤脚。",
+          "呼噜呼噜… 球球甩着蓬松黑尾巴蹭了蹭晨升和 Roro 的裤脚。",
           "喵呜！球球已经替你们记住 10 月 18 日啦。",
-          "（球球翻出肚皮）摸摸我可以解锁今日份好运哦～",
+          "（球球睁着金色大眼睛盯着你）摸摸白围兜可以解锁今日份好运哦～",
           "福福在偷看你们牵手，球球也看到了！喵！"
         ]
       },
       {
         id: "fufu",
         name: "福福",
-        coat: "calico", // 奶油三花/奶牛风格（拿到真照片后可按真实花色重绘）
-        photo: "", // 等你发福福照片后替换成 "assets/cats/fufu.jpg"
-        personality: "爱在双人小屋门口晒太阳的福气小猫",
+        coat: "silver_tabby", // 银灰美短虎斑：浅灰底黑色经典虎斑、黄绿大眼、环纹尾巴
+        photo: "assets/cats/fufu_01.jpg",
+        personality: "爱在窗台、书桌和被窝间闪现的银灰虎斑福气小猫",
         lines: [
           "咪～ 福福祝你们每天都顺顺利利、开开心心！",
-          "福福闻到小鱼干的味道了，也闻到甜甜的味道～",
+          "福福从洗衣机里探出头：闻到小鱼干和甜甜的味道啦～",
           "喵！打瓦别红温，打完记得来抱抱福福。",
-          "（福福踩奶中）11 月 21 日靠在一起睡觉的样子好暖呀。",
+          "（福福仰躺露出小斑点肚皮）11 月 21 日靠在一起睡觉的样子好暖呀。",
           "点点天上的星星，福福陪你们把心愿连成爱心！"
         ]
       }
@@ -167,6 +167,69 @@ window.ISLAND_DATA = {
       caption: "打完瓦继续碎碎念，越聊越上头",
       category: "聊天名场面",
       src: "assets/chats/chat_04_first_val_2.jpg"
+    },
+    {
+      id: "c1",
+      date: "球球 · 岛主一号",
+      caption: "球球本喵！黑毛白围兜 + 金色大眼睛 + 粉嫩小鼻子，超有礼服猫气质",
+      category: "球球 & 福福",
+      src: "assets/cats/qiuqiu_01.jpg"
+    },
+    {
+      id: "c2",
+      date: "球球 · 委屈巴巴",
+      caption: "戴着伊丽莎白圈的球球，圆溜溜的金色大眼睛写满了「快给我加罐头」",
+      category: "球球 & 福福",
+      src: "assets/cats/qiuqiu_02.jpg"
+    },
+    {
+      id: "c3",
+      date: "福福 · 颜值特写",
+      caption: "福福高清大头照！银灰虎斑纹路 + 透亮黄绿眼眸，镜头感满分",
+      category: "球球 & 福福",
+      src: "assets/cats/fufu_01.jpg"
+    },
+    {
+      id: "c4",
+      date: "福福 · 洗衣机探险",
+      caption: "「报告！福福已成功占领洗衣机观察哨！」两只小爪搭在边缘太乖了",
+      category: "球球 & 福福",
+      src: "assets/cats/fufu_02.jpg"
+    },
+    {
+      id: "c5",
+      date: "福福 · 书桌陪画",
+      caption: "端坐在向日葵桌布上的福福，像一位认真监工的小画家",
+      category: "球球 & 福福",
+      src: "assets/cats/fufu_03.jpg"
+    },
+    {
+      id: "c6",
+      date: "福福 · 窗台望风",
+      caption: "坐在暖黄窗帘间的窗台小猫，垂着环纹大尾巴等你们回家",
+      category: "球球 & 福福",
+      src: "assets/cats/fufu_04.jpg"
+    },
+    {
+      id: "c7",
+      date: "福福 · 被窝小团子",
+      caption: "陷在软绵绵被窝里的福福，经典的银虎斑蝴蝶背纹超清晰",
+      category: "球球 & 福福",
+      src: "assets/cats/fufu_05.jpg"
+    },
+    {
+      id: "c8",
+      date: "福福 · 翻肚皮卖萌",
+      caption: "四脚朝天露出斑点小肚皮，还偷偷吐了一点点粉舌头！",
+      category: "球球 & 福福",
+      src: "assets/cats/fufu_06.jpg"
+    },
+    {
+      id: "c9",
+      date: "福福 · 架上哈气",
+      caption: "高居木架上的福福：守好领地，气场不能输！",
+      category: "球球 & 福福",
+      src: "assets/cats/fufu_07.jpg"
     }
   ],
 
@@ -197,8 +260,12 @@ window.ISLAND_DATA = {
       id: "cat_tree",
       icon: "🐾",
       title: "球球 & 福福的猫爬架",
-      subtitle: "小岛最尊贵的两位原住民",
-      content: "猫爬架顶层写着两只主子的专属名牌：球球、福福。\n（等你把球球和福福的照片发来，这里会直接挂上它们的萌照相框！）"
+      subtitle: "黑白礼服球球 · 银灰虎斑福福",
+      content: "猫爬架顶层已经挂好两位主子的专属相框啦！左边是穿着白围兜、金眼亮晶晶的球球，右边是爱钻洗衣机又爱晒窗台的银灰虎斑福福。",
+      photos: [
+        { name: "球球", src: "assets/cats/qiuqiu_01.jpg" },
+        { name: "福福", src: "assets/cats/fufu_01.jpg" }
+      ]
     },
     {
       id: "bookshelf",
