@@ -84,18 +84,18 @@ window.ISLAND_DATA = {
       date: "2026-11-07",
       title: "第一次线下见面",
       route: "屏幕两端 ⇄ 真实世界",
-      note: "终于从语音和文字走进了同一个画面里。聊了这么多天，见到真人的那一刻，所有期待都有了落点。",
+      note: "终于从语音和文字走进了同一个画面里。聊了这么多天，见到真人的那一刻，所有期待都有了落点，还拍下了超可爱的双人三连拍。",
       tag: "奔现日",
-      chatImage: ""
+      chatImage: "assets/photos/couple_01_1107_photobooth.jpg"
     },
     {
       no: "06",
       date: "2026-11-14 · 凌晨 & 白天",
       title: "线下看 S 赛决赛 & 第一次牵手",
       route: "S16 决赛现场 ⇄ 掌心温度",
-      note: "凌晨一起在线下看完 S 赛决赛，同一天，我们第一次牵起了手。冠军只有一个，但那天赢麻了的人是我们。",
+      note: "凌晨一起在线下看完 S 赛决赛、在夺冠时刻十指紧扣，同一天我们迎来了第一次牵手。冠军只有一个，但那天赢麻了的人是我们。",
       tag: "第一次牵手",
-      chatImage: ""
+      chatImage: "assets/photos/couple_02_1114_hand_in_hand.jpg"
     },
     {
       no: "07",
@@ -117,8 +117,36 @@ window.ISLAND_DATA = {
     }
   ],
 
-  // 回忆照相馆：老式胶卷（已放入真实青藤名场面截图，并预留照片位支持随时导入/追加）
+  // 回忆照相馆：老式胶卷（合照与日常优先展示，含真实青藤名场面截图与球球福福猫照）
   photos: [
+    {
+      id: "m1",
+      date: "2026.11.07",
+      caption: "第一次见面的双人三连拍！鼓腮、托脸、比耶，每一格都超开心",
+      category: "合照与日常",
+      src: "assets/photos/couple_01_1107_photobooth.jpg"
+    },
+    {
+      id: "m2",
+      date: "2026.11.14",
+      caption: "第一次牵手的纪念——十指交扣，从这一刻起把彼此抓牢",
+      category: "合照与日常",
+      src: "assets/photos/couple_02_1114_hand_in_hand.jpg"
+    },
+    {
+      id: "m3",
+      date: "2026.11.14 · S16 决赛",
+      caption: "线下一起看 S16 决赛的夺冠时刻，灯光亮起时我们正牵着手",
+      category: "合照与日常",
+      src: "assets/photos/couple_03_s16_champions_1.jpg"
+    },
+    {
+      id: "m4",
+      date: "2026.11.14 · 捧杯瞬间",
+      caption: "大银幕上是捧起冠军奖杯的欢呼，镜头前是属于我们的双人纪念",
+      category: "合照与日常",
+      src: "assets/photos/couple_04_s16_champions_2.jpg"
+    },
     {
       id: "p1",
       date: "2026.10.19",
@@ -278,8 +306,14 @@ window.ISLAND_DATA = {
       id: "camera",
       icon: "📷",
       title: "胶片小相机",
-      subtitle: "11.07 · 11.14 · 11.19 · 11.21",
-      content: "取景框里存着四个最温柔的画面：\n① 11 月 7 日第一次见面\n② 11 月 14 日凌晨看决赛 & 第一次牵手\n③ 11 月 19 日第一次一起线上听歌\n④ 11 月 21 日挽手臂、倚靠着睡觉打游戏"
+      subtitle: "11.07 三连拍 · 11.14 牵手 & S16 夺冠",
+      content: "取景框里已经洗出来我们最珍贵的几张胶片啦：\n① 11 月 7 日第一次见面三连拍\n② 11 月 14 日第一次牵手 & 线下看 S16 决赛夺冠\n③ 11 月 19 日第一次一起线上听歌\n④ 11 月 21 日挽手臂、倚靠着睡觉打游戏",
+      photos: [
+        { name: "11.07 双人三连拍", src: "assets/photos/couple_01_1107_photobooth.jpg" },
+        { name: "11.14 第一次牵手", src: "assets/photos/couple_02_1114_hand_in_hand.jpg" },
+        { name: "S16 决赛夺冠时刻", src: "assets/photos/couple_03_s16_champions_1.jpg" },
+        { name: "S16 捧杯瞬间", src: "assets/photos/couple_04_s16_champions_2.jpg" }
+      ]
     },
     {
       id: "plant",
