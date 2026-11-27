@@ -1046,7 +1046,7 @@
         showToast(`${cat.name}舒服地打起了呼噜～`);
       };
       document.getElementById("btn-feed-cat").onclick = () => {
-        currentLine = `（咔哧咔哧）${cat.name}一口炫完猫条，蹭了蹭晨升和 Roro！`;
+        currentLine = `（咔哧咔哧）${cat.name}一口炫完猫条，蹭了蹭 ethan 和 robi！`;
         document.getElementById("cat-quote").textContent = `「${currentLine}」`;
         spawnHearts(cat.x, cat.y - 6, 8);
       };
@@ -1483,7 +1483,7 @@
         <div style="font-size:52px;margin-bottom:10px">${state.candlesLit ? "🎂🕯️✨" : "🎂🎉💖"}</div>
         <h3 style="margin-bottom:8px">${state.candlesLit ? "许个小愿望，吹灭蜡烛吧" : "愿望已收到！球球和福福放起了礼花～"}</h3>
         <p style="color:#6c5f4e;line-height:1.7;margin-bottom:18px">
-          愿晨升和 Roro 的每一个普通日子，都像今晚的像素小岛一样温柔闪光。
+          愿 ethan 和 robi 的每一个普通日子，都像今晚的像素小岛一样温柔闪光。
         </p>
         <button class="pixel-btn primary-btn" id="btn-blow-candle">
           ${state.candlesLit ? "💨 吹灭蜡烛" : "🔥 重新点亮"}
