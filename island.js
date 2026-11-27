@@ -161,8 +161,8 @@
   let frame = 0;
   let hoveredHit = null;
 
-  // 画布变换参数（用于屏幕坐标 <-> 世界坐标）
-  const view = { scale: 1, offsetX: 0, offsetY: 0 };
+  // 画布变换参数（用于屏幕坐标 <-> 世界坐标，支持 2x/3x Retina 高分屏）
+  const view = { scale: 1, offsetX: 0, offsetY: 0, dpr: 1, cssW: 0, cssH: 0 };
 
   const canvas = document.getElementById("island-canvas");
   const ctx = canvas.getContext("2d");
@@ -450,10 +450,10 @@
     ctx.fillRect(Math.round(x - 18), Math.round(y + 10), 36, 5);
 
     // 头顶铭牌
-    ctx.fillStyle = "rgba(32, 45, 42, 0.78)";
-    ctx.fillRect(Math.round(x - 34), Math.round(y - 36 - bounce), 68, 13);
+    ctx.fillStyle = "rgba(32, 45, 42, 0.82)";
+    ctx.fillRect(Math.round(x - 36), Math.round(y - 36 - bounce), 72, 14);
     ctx.fillStyle = "#f7f0d4";
-    ctx.font = "bold 9px Microsoft YaHei, sans-serif";
+    ctx.font = 'bold 10px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
     ctx.textAlign = "center";
     ctx.fillText(`${DATA.couple.leftName} ♥ ${DATA.couple.rightName}`, Math.round(x), Math.round(y - 26 - bounce));
 
@@ -581,16 +581,16 @@
     }
 
     // 猫猫名字小牌（像参考图里的“年糕”标签）
-    ctx.fillStyle = "rgba(42, 61, 52, 0.85)";
-    ctx.fillRect(Math.round(x - 16), Math.round(y + 11), 32, 13);
+    ctx.fillStyle = "rgba(42, 61, 52, 0.88)";
+    ctx.fillRect(Math.round(x - 17), Math.round(y + 11), 34, 14);
     ctx.fillStyle = "#f7f0d4";
-    ctx.font = "bold 9px Microsoft YaHei, sans-serif";
+    ctx.font = 'bold 10px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
     ctx.textAlign = "center";
     ctx.fillText(cat.name, Math.round(x), Math.round(y + 21));
 
     // 猫猫头顶气泡
     if (cat.bubbleTimer > 0 && cat.bubble) {
-      ctx.font = "10px Microsoft YaHei, sans-serif";
+      ctx.font = '10px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
       const tw = Math.min(200, ctx.measureText(cat.bubble).width + 16);
       px(x - tw / 2, y - 34, tw, 17, "#fff9e5");
       ctx.strokeStyle = "#3e5446";
@@ -619,7 +619,7 @@
 
     // 招牌文字
     ctx.fillStyle = "#3b3226";
-    ctx.font = "bold 11px Microsoft YaHei, sans-serif";
+    ctx.font = 'bold 11px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
     ctx.textAlign = "center";
     ctx.fillText(spot.name, Math.round(x), Math.round(y + 4 + lift));
 
@@ -637,9 +637,13 @@
 
   // ===== 绘制整个像素小岛 =====
   function drawWorld() {
+    // 按物理像素 DPR 渲染，确保手机 Retina 2x/3x 屏下文字与像素块都锐利清晰
+    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+
     // 1. 海洋背景
     ctx.fillStyle = isNight ? "#1c3448" : "#3f7e8d";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, view.cssW, view.cssH);
 
     ctx.save();
     ctx.translate(view.offsetX, view.offsetY);
@@ -867,24 +871,36 @@
   function clampPan() {
     const scaledW = WORLD_W * view.scale;
     const scaledH = WORLD_H * view.scale;
-    const maxPanX = Math.max(0, (scaledW - canvas.width) / 2 + 40);
-    const maxPanY = Math.max(0, (scaledH - canvas.height) / 2 + 40);
+    const maxPanX = Math.max(0, (scaledW - view.cssW) / 2 + 40);
+    const maxPanY = Math.max(0, (scaledH - view.cssH) / 2 + 40);
     panX = clamp(panX, -maxPanX, maxPanX);
     panY = clamp(panY, -maxPanY, maxPanY);
   }
 
   function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const isPortrait = canvas.height > canvas.width && canvas.width < 760;
-    const fitScale = Math.min(canvas.width / (WORLD_W + 40), canvas.height / (WORLD_H + 50));
-    // 手机竖屏时稍微放大一点，配合单指拖拽，招牌和猫猫更好点
-    const mobileScale = Math.max(fitScale * 1.45, Math.min(canvas.width / 560, canvas.height / 560));
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const cssW = window.innerWidth;
+    const cssH = window.innerHeight;
+    view.dpr = dpr;
+    view.cssW = cssW;
+    view.cssH = cssH;
+
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    const isPortrait = cssH > cssW && cssW < 760;
+    const fitScale = Math.min(cssW / (WORLD_W + 40), cssH / (WORLD_H + 50));
+    // 手机竖屏适当放大，配合 2x/3x Retina 物理像素与单指拖拽，细节和招牌都更清晰好点
+    const mobileScale = Math.max(fitScale * 1.6, Math.min(cssW / 500, cssH / 520));
     const baseScale = isPortrait ? mobileScale : fitScale;
     view.scale = baseScale * zoomLevel;
     clampPan();
-    view.offsetX = (canvas.width - WORLD_W * view.scale) / 2 + panX;
-    view.offsetY = (canvas.height - WORLD_H * view.scale) / 2 + 12 + panY;
+    view.offsetX = Math.round((cssW - WORLD_W * view.scale) / 2 + panX);
+    view.offsetY = Math.round((cssH - WORLD_H * view.scale) / 2 + 12 + panY);
   }
 
   function screenToWorld(clientX, clientY) {
@@ -1046,7 +1062,7 @@
         showToast(`${cat.name}舒服地打起了呼噜～`);
       };
       document.getElementById("btn-feed-cat").onclick = () => {
-        currentLine = `（咔哧咔哧）${cat.name}一口炫完猫条，蹭了蹭 ethan 和 robi！`;
+        currentLine = `（咔哧咔哧）${cat.name}一口炫完猫条，蹭了蹭小观和琪琪！`;
         document.getElementById("cat-quote").textContent = `「${currentLine}」`;
         spawnHearts(cat.x, cat.y - 6, 8);
       };
@@ -1483,7 +1499,7 @@
         <div style="font-size:52px;margin-bottom:10px">${state.candlesLit ? "🎂🕯️✨" : "🎂🎉💖"}</div>
         <h3 style="margin-bottom:8px">${state.candlesLit ? "许个小愿望，吹灭蜡烛吧" : "愿望已收到！球球和福福放起了礼花～"}</h3>
         <p style="color:#6c5f4e;line-height:1.7;margin-bottom:18px">
-          愿 ethan 和 robi 的每一个普通日子，都像今晚的像素小岛一样温柔闪光。
+          愿小观和琪琪的每一个普通日子，都像今晚的像素小岛一样温柔闪光。
         </p>
         <button class="pixel-btn primary-btn" id="btn-blow-candle">
           ${state.candlesLit ? "💨 吹灭蜡烛" : "🔥 重新点亮"}
