@@ -1493,8 +1493,8 @@
   }
 
   // ===== 开屏暗号锁（纯数字：20261107，支持本机记住已解锁状态） =====
-  const UNLOCK_KEY = "roby_pixel_island_unlocked_20261107";
-  const PASSCODE_HASH = "488bdcb81aee8d83"; // 简单混淆校验，防一眼看穿源码
+  const UNLOCK_KEY = "roby_pixel_island_unlocked_v2";
+  const PASSCODE_HASH = "2e29b79730260633"; // 简单混淆校验，防一眼看穿源码
   function simpleHash(str) {
     let h1 = 0xdeadbeef ^ str.length;
     let h2 = 0x41c6ce57 ^ str.length;
